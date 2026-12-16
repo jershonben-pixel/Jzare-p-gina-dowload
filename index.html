@@ -12,6 +12,41 @@
       html, body { margin: 0; padding: 0; }
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      /* Barra superior siempre visible en laptop y escritorio */
+      @media (min-width: 769px) {
+        .jz-header {
+          display: block !important;
+          position: sticky !important;
+          top: 0 !important;
+          z-index: 50 !important;
+          visibility: visible !important;
+          opacity: 1 !important;
+        }
+        .jz-header > div:first-child {
+          display: flex !important;
+          flex-wrap: wrap !important;
+          align-items: center !important;
+          width: 100% !important;
+          max-width: none !important;
+          box-sizing: border-box;
+          padding-left: 1.5rem !important;
+          padding-right: 1.5rem !important;
+        }
+        .jz-header nav[aria-label="Secciones de Jzare"] {
+          display: flex !important;
+          visibility: visible !important;
+          opacity: 1 !important;
+        }
+        .jz-header button,
+        .jz-header select,
+        .jz-header label {
+          visibility: visible !important;
+          opacity: 1 !important;
+        }
+      }
+      @media (min-width: 1100px) {
+        .jz-header > div:first-child { flex-wrap: nowrap !important; }
+      }
     </style>
     <script>
       // Sincronización con cuenta (Supabase gratuito).

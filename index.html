@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jzare — Donde la improvisación y la estructura conviven</title>
+<meta name="description" content="Jzare: DAW de producción musical para Windows, app de celular y versión web, conectados. Incluye Jzare Pack y Jzare VST Granular.">
+<style>
+  :root{
+    --fondo:#f2f7f7; --panel:#ffffff; --acento:#12b5a5; --acento2:#0e7c86;
+    --texto:#173a3a; --suave:#5d7a7a; --tornillo:#b9c9c9; --borde:#d7e6e6;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+       background:var(--fondo); color:var(--texto); line-height:1.55}
+  a{color:var(--acento2); text-decoration:none}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 20px}
+  header{position:sticky; top:0; z-index:10; background:rgba(255,255,255,.92);
+         backdrop-filter:blur(8px); border-bottom:2px solid var(--acento)}
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+  .logo{font-size:28px; font-weight:800; letter-spacing:.5px}
+  .logo span{color:var(--acento)}
+  .nav nav a{margin-left:22px; font-weight:600; color:var(--texto)}
+  .nav nav a:hover{color:var(--acento2)}
+  .hero{text-align:center; padding:72px 0 48px}
+  .hero h1{font-size:clamp(44px,8vw,76px); font-weight:800; line-height:1.05}
+  .hero h1 span{color:var(--acento)}
+  .hero p.lema{font-size:clamp(18px,3vw,24px); color:var(--acento2); margin:14px 0 8px; font-weight:600}
+  .hero p.sub{color:var(--suave); max-width:640px; margin:0 auto}
+  .botones{margin-top:30px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap}
+  .btn{display:inline-block; padding:14px 28px; border-radius:999px; font-weight:700;
+       background:var(--acento); color:#fff; border:2px solid var(--acento);
+       box-shadow:0 6px 18px rgba(18,181,165,.35)}
+  .btn:hover{background:var(--acento2); border-color:var(--acento2)}
+  .btn.sec{background:#fff; color:var(--acento2)}
+  .btn.sec:hover{background:var(--fondo)}
+  section{padding:52px 0}
+  h2{font-size:32px; font-weight:800; text-align:center; margin-bottom:10px}
+  h2 span{color:var(--acento)}
+  .intro{text-align:center; color:var(--suave); max-width:680px; margin:0 auto 34px}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px}
+  .card{position:relative; background:var(--panel); border:2px solid var(--borde);
+        border-radius:18px; padding:30px 26px 26px}
+  .card.destacada{border-color:var(--acento)}
+  .card h3{font-size:22px; margin-bottom:8px}
+  .card p{color:var(--suave); font-size:15px}
+  .card ul{margin:14px 0 0 18px; color:var(--suave); font-size:15px}
+  .card li{margin:5px 0}
+  .etiqueta{display:inline-block; font-size:12px; font-weight:800; letter-spacing:.6px;
+            text-transform:uppercase; color:#fff; background:var(--acento);
+            padding:4px 12px; border-radius:999px; margin-bottom:14px}
+  .etiqueta.pronto{background:#f2a541}
+  .tornillo{position:absolute; width:13px; height:13px; border-radius:50%;
+            background:radial-gradient(circle at 35% 35%, #eef4f4, var(--tornillo) 70%);
+            box-shadow:inset 0 0 2px rgba(0,0,0,.35)}
+  .tornillo::after{content:""; position:absolute; left:1.5px; right:1.5px; top:50%;
+                   height:2px; margin-top:-1px; background:var(--suave); border-radius:2px}
+  .t1{top:12px; left:12px}.t2{top:12px; right:12px}
+  .t3{bottom:12px; left:12px}.t4{bottom:12px; right:12px}
+  .descarga{margin-top:20px}
+  .descarga .btn{width:100%; text-align:center}
+  .version{text-align:center; color:var(--suave); font-size:13px; margin-top:10px}
+  .tema{border-radius:18px; padding:26px; min-height:170px; color:#fff;
+        display:flex; flex-direction:column; justify-content:flex-end;
+        box-shadow:0 10px 26px rgba(0,0,0,.16)}
+  .tema h3{font-size:20px; text-shadow:0 1px 6px rgba(0,0,0,.45)}
+  .tema p{font-size:14px; opacity:.94; text-shadow:0 1px 6px rgba(0,0,0,.45)}
+  .tema.blanco{background:linear-gradient(150deg,#ffffff 55%,#c9f2ec); color:var(--texto);
+               border:2px solid var(--acento)}
+  .tema.blanco h3,.tema.blanco p{text-shadow:none}
+  .tema.bosque{background:linear-gradient(180deg,#7bc96f33,#10241a),
+                radial-gradient(ellipse at 20% 0%, #f2c14e66, transparent 55%),
+                linear-gradient(160deg,#1b3a2a,#0d2016)}
+  .tema.oceano{background:radial-gradient(circle at 80% 15%, #ffffff55 0 6px, transparent 7px),
+                radial-gradient(circle at 65% 35%, #ffffff44 0 4px, transparent 5px),
+                radial-gradient(circle at 88% 55%, #ffffff33 0 8px, transparent 9px),
+                linear-gradient(180deg,#22c3d6,#06283d)}
+  .tema.atardecer{background:linear-gradient(180deg,#40234d,#ff5d8f 55%,#ff9e57)}
+  .tema.neon{background:linear-gradient(150deg,#070812,#10101f);
+             box-shadow:inset 0 0 0 2px #00f0d4, 0 0 26px #00f0d455}
+  .tema.dorado{background:linear-gradient(150deg,#241d16,#171310);
+               box-shadow:inset 0 0 0 2px #d4af37}
+  .tema.minimalista{background:#f7f7f5; color:#1a1a1a; border:1px solid #e3e3df}
+  .tema.minimalista h3,.tema.minimalista p{text-shadow:none}
+  .tema.estudio{background:linear-gradient(180deg,#00000022,#00000088),
+                 repeating-linear-gradient(90deg,#3b2d21 0 46px,#2a2019 46px 92px),
+                 linear-gradient(160deg,#4a3826,#241a12)}
+  footer{border-top:2px solid var(--borde); padding:34px 0 44px; text-align:center; color:var(--suave)}
+  footer .logo{font-size:22px; color:var(--texto)}
+  @media (max-width:640px){ .nav nav a{margin-left:14px; font-size:14px} }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="logo">Jza<span>re</span></div>
+    <nav>
+      <a href="#productos">Productos</a>
+      <a href="#descargas">Descargas</a>
+      <a href="#temas">Temas</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <h1>Jza<span>re</span></h1>
+  <p class="lema">Donde la improvisación y la estructura conviven</p>
+  <p class="sub">DAW de producción musical para Windows, app de celular y versión web,
+  conectados con la misma cuenta. Pasa tus proyectos y archivos de audio
+  (WAV, MP3, FLAC) entre celular, web y PC.</p>
+  <div class="botones">
+    <a class="btn" href="#descargas">Descargar</a>
+    <a class="btn sec" href="#productos">Conocer Jzare</a>
+  </div>
+</div>
+
+<section id="productos">
+  <div class="wrap">
+    <h2>Tres productos, <span>una cuenta</span></h2>
+    <p class="intro">Como BandLab con Cakewalk: la app y el DAW son dos productos
+    aparte, conectados únicamente por tu cuenta, y la web trae su propia versión
+    para producir sin instalar.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="tornillo t1"></span><span class="tornillo t2"></span>
+        <span class="tornillo t3"></span><span class="tornillo t4"></span>
+        <span class="etiqueta pronto">En desarrollo</span>
+        <h3>Jzare App</h3>
+        <p>Producción musical en tu celular Android, con desplazamiento y
+        pantalla adaptada.</p>
+        <ul>
+          <li>Clips en vivo y arreglo</li>
+          <li>Patrones y rollo de notas</li>
+          <li>Grabación, mezclador y efectos</li>
+          <li>Módulos Jzare Pack y Jzare VST Granular</li>
+        </ul>
+      </div>
+      <div class="card destacada">
+        <span class="tornillo t1"></span><span class="tornillo t2"></span>
+        <span class="tornillo t3"></span><span class="tornillo t4"></span>
+        <span class="etiqueta pronto">En desarrollo</span>
+        <h3>Jzare DAW</h3>
+        <p>La versión completa para Windows, con todas las funciones y los dos
+        plugins VST3 incluidos.</p>
+        <ul>
+          <li>Sesión, arreglo y crecimiento</li>
+          <li>Metrónomo, tempo, MIDI y automatización</li>
+          <li>Warp, sidechain y efectos nativos</li>
+          <li>Jzare Pack y Jzare VST Granular incluidos</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tornillo t1"></span><span class="tornillo t2"></span>
+        <span class="tornillo t3"></span><span class="tornillo t4"></span>
+        <span class="etiqueta">Ya disponible</span>
+        <h3>Jzare Web</h3>
+        <p>El DAW en el navegador, en laptop y celular, con tus proyectos
+        guardados en tu cuenta.</p>
+        <ul>
+          <li>Sin instalar nada</li>
+          <li>Temas detallados y personalización</li>
+          <li>Importar y exportar WAV, MP3 y FLAC</li>
+          <li>Módulos premium Jzare Pack y Granular</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="descargas">
+  <div class="wrap">
+    <h2>Descargas</h2>
+    <p class="intro">Los dos plugins VST3 ya se pueden bajar. El DAW y la app
+    están en desarrollo y aparecerán aquí en cuanto estén listos.</p>
+    <div class="grid">
+      <div class="card destacada">
+        <span class="tornillo t1"></span><span class="tornillo t2"></span>
+        <span class="tornillo t3"></span><span class="tornillo t4"></span>
+        <span class="etiqueta">VST3 · Windows</span>
+        <h3>Jzare VST Granular</h3>
+        <p>Efecto granular con barra de desplazamiento, ventana redimensionable
+        e interfaz Minimalista / Realista.</p>
+        <div class="descarga">
+          <a class="btn" href="https://github.com/jershonben-pixel/Jzare/releases/download/v3.3.0/Jzare-Windows-VST3.zip">Descargar Jzare VST Granular</a>
+          <p class="version">Versión 3.3.0 · ZIP para Windows</p>
+        </div>
+      </div>
+      <div class="card destacada">
+        <span class="tornillo t1"></span><span class="tornillo t2"></span>
+        <span class="tornillo t3"></span><span class="tornillo t4"></span>
+        <span class="etiqueta">VST3 · Windows</span>
+        <h3>Jzare Pack</h3>
+        <p>Paquete de instrumentos y efectos, con la onda del compresor y el
+        cuarto Studio.</p>
+        <div class="descarga">
+          <a class="btn" href="https://github.com/jershonben-pixel/Jzare-Pack/releases/download/v1.5.0/Jzare-Pack-Windows-VST3.zip">Descargar Jzare Pack</a>
+          <p class="version">Versión 1.5.0 · ZIP para Windows</p>
+        </div>
+      </div>
+      <div class="card">
+        <span class="tornillo t1"></span><span class="tornillo t2"></span>
+        <span class="tornillo t3"></span><span class="tornillo t4"></span>
+        <span class="etiqueta pronto">En desarrollo</span>
+        <h3>Jzare DAW + Jzare App</h3>
+        <p>La versión completa de Windows (con los dos VST3 incluidos) y la app
+        de celular, conectados por tu cuenta.</p>
+        <div class="descarga">
+          <a class="btn sec" href="#productos">Ver los productos</a>
+          <p class="version">Pronto en esta página</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="temas">
+  <div class="wrap">
+    <h2>Temas <span>detallados</span></h2>
+    <p class="intro">La interfaz predeterminada es Blanco turquesa VST3, como los
+    plugins. Y puedes cambiarla por mundos completos.</p>
+    <div class="grid">
+      <div class="tema blanco">
+        <h3>Blanco turquesa VST3</h3>
+        <p>Predeterminado: paneles blancos, líneas turquesa y tornillos.</p>
+      </div>
+      <div class="tema bosque">
+        <h3>Bosque</h3>
+        <p>Naturaleza: troncos, hojas y luz entre los árboles.</p>
+      </div>
+      <div class="tema oceano">
+        <h3>Océano</h3>
+        <p>Olas, burbujas y luz que baja desde la superficie.</p>
+      </div>
+      <div class="tema estudio">
+        <h3>Estudio realista</h3>
+        <p>Un cuarto de estudio de fondo y la consola con sus tornillos.</p>
+      </div>
+      <div class="tema atardecer">
+        <h3>Atardecer</h3>
+        <p>Cielo naranja, rosa y violeta para sesiones tranquilas.</p>
+      </div>
+      <div class="tema neon">
+        <h3>Neón</h3>
+        <p>Brillos turquesa y magenta para la noche y el directo.</p>
+      </div>
+      <div class="tema dorado">
+        <h3>Dorado</h3>
+        <p>Paneles oscuros elegantes con acentos y tornillos dorados.</p>
+      </div>
+      <div class="tema minimalista">
+        <h3>Minimalista</h3>
+        <p>Casi sin decoración. Solo la música.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">Jza<span style="color:var(--acento)">re</span></div>
+    <p>Donde la improvisación y la estructura conviven.</p>
+    <p style="margin-top:10px">
+      <a href="https://github.com/jershonben-pixel/Jzare">Jzare VST Granular en GitHub</a> ·
+      <a href="https://github.com/jershonben-pixel/Jzare-Pack">Jzare Pack en GitHub</a>
+    </p>
+  </div>
+</footer>
+</body>
+</html>
